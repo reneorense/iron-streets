@@ -9,6 +9,7 @@ on:
       - package-lock.json
       - capacitor.config.json
       - 'scripts/**'
+      - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
 concurrency:
@@ -29,8 +30,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Verify runner Android SDK and install required packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' -type f | sort -V | tail -1); fi
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
       - run: npm install --no-audit --no-fund
       - run: npm run check && npm run build
       - run: npx cap add android && npx cap sync android && python3 scripts/configure-android.py
