@@ -2,7 +2,7 @@ name: Iron Streets Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, development]
+    branches: [main, development, audio-2.9]
     paths:
       - index.html
       - package.json
@@ -42,17 +42,21 @@ jobs:
           python3 -m venv .motion-venv
           .motion-venv/bin/pip install --disable-pip-version-check 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88' 'Pillow==11.3.0'
           .motion-venv/bin/python scripts/grounded-motion.py
+      - name: Render original offline stage music and combat samples
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          .motion-venv/bin/python scripts/arcade-audio.py
       - run: npm run check && npm run build
       - run: npx cap add android && npx cap sync android && python3 scripts/configure-android.py
       - run: bash ./gradlew assembleDebug --no-daemon --stacktrace
         working-directory: android
       - run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-2.8-motion-test.apk
-          (cd output && sha256sum Iron-Streets-2.8-motion-test.apk > SHA256SUMS.txt)
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-2.9-audio-test.apk
+          (cd output && sha256sum Iron-Streets-2.9-audio-test.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: Iron-Streets-2.8-motion-test-${{ github.run_number }}
+          name: Iron-Streets-2.9-audio-test-${{ github.run_number }}
           path: output/
           if-no-files-found: error
           retention-days: 30
