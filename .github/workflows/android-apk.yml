@@ -1,0 +1,48 @@
+name: Iron Streets Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, development]
+    paths:
+      - index.html
+      - package.json
+      - package-lock.json
+      - capacitor.config.json
+      - 'scripts/**'
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUILD_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: npm install --no-audit --no-fund
+      - run: npm run check && npm run build
+      - run: npx cap add android && npx cap sync android && python3 scripts/configure-android.py
+      - run: bash ./gradlew assembleDebug --no-daemon --stacktrace
+        working-directory: android
+      - run: |
+          mkdir -p output
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-2.7-test.apk
+          (cd output && sha256sum Iron-Streets-2.7-test.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Iron-Streets-Android-test-${{ github.run_number }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 30

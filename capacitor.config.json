@@ -1,0 +1,9 @@
+{
+  "appId": "com.ren.ironstreets",
+  "appName": "Iron Streets",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
