@@ -37,17 +37,22 @@ jobs:
           test -x "$SDKMANAGER"
           "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
       - run: npm install --no-audit --no-fund
+      - name: Generate grounded motion game source
+        run: |
+          python3 -m venv .motion-venv
+          .motion-venv/bin/pip install --disable-pip-version-check 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88' 'Pillow==11.3.0'
+          .motion-venv/bin/python scripts/grounded-motion.py
       - run: npm run check && npm run build
       - run: npx cap add android && npx cap sync android && python3 scripts/configure-android.py
       - run: bash ./gradlew assembleDebug --no-daemon --stacktrace
         working-directory: android
       - run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-2.7-test.apk
-          (cd output && sha256sum Iron-Streets-2.7-test.apk > SHA256SUMS.txt)
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-2.8-motion-test.apk
+          (cd output && sha256sum Iron-Streets-2.8-motion-test.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: Iron-Streets-Android-test-${{ github.run_number }}
+          name: Iron-Streets-2.8-motion-test-${{ github.run_number }}
           path: output/
           if-no-files-found: error
           retention-days: 30
