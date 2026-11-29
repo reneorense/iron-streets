@@ -32,6 +32,6 @@ code=int(os.environ.get('BUILD_VERSION_CODE','1'))
 assert 1<=code<=2100000000
 s,n=re.subn(r'(?m)^(\s*versionCode\s+)\d+\s*$',lambda m:m[1]+str(code),s,count=1)
 assert n==1
-s,n=re.subn(r'(?m)^(\s*versionName\s+)["\'][^"\']+["\']\s*$',lambda m:m[1]+'"2.9.0"',s,count=1)
+s,n=re.subn(r'(?m)^(\s*versionName\s+)["\'][^"\']+["\']\s*$',lambda m:m[1]+'"3.0.0"',s,count=1)
 assert n==1
 gradle.write_text(s)

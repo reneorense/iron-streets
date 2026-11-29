@@ -1,0 +1,19 @@
+
+/* Cinematic Edition: independent layers, original hero artwork and high contrast controls. */
+#screen-title{overflow:hidden;isolation:isolate;background:#090a0e url("data:image/webp;base64,__POSTER__") center/cover no-repeat;backdrop-filter:none;align-items:flex-end;justify-content:center;padding:4vh 8vw 5vh 48vw}
+#screen-title::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 26%,rgba(6,7,10,.38) 48%,rgba(6,7,10,.78) 100%);pointer-events:none}
+#screen-title .arcade-title{position:relative;z-index:2;align-self:center;font-family:Impact,"Arial Black",system-ui,sans-serif;font-stretch:condensed;font-weight:1000;font-style:italic;letter-spacing:-.045em;font-size:clamp(28px,5.9vw,76px);line-height:.94;white-space:nowrap;background:linear-gradient(180deg,#fff4df 0%,#c9c6be 36%,#6d6c6b 48%,#f0c59b 52%,#aa6840 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(2px 4px 1px #050505) drop-shadow(0 0 15px #b66d3b60)}
+#screen-title .arcade-sub{align-self:center;font-size:clamp(8px,1.05vw,14px);letter-spacing:.12em;color:#f1ddc1;text-shadow:0 2px 5px #000;margin-top:1.4vh;text-align:center;white-space:nowrap}
+#screen-title .title-layout{width:100%;margin-top:3vh;justify-content:center}
+#screen-title .title-hero{display:none}
+#screen-title .menu-col{width:100%;max-width:390px;gap:1.1vh}
+#screen-title .btn{background:linear-gradient(180deg,#29282ad9,#101114ed);border:1px solid #b3a28b55;border-left:3px solid #a08c70;border-radius:3px;letter-spacing:.11em;font-size:clamp(10px,1.3vw,17px);padding:clamp(5px,1.25vh,13px) 14px;text-shadow:0 2px 3px #000}
+#screen-title .btn.primary{background:linear-gradient(180deg,#d49a61,#864824);border-color:#e1b480;color:#fff7e8;box-shadow:0 0 18px #b3693d55}
+#screen-title .btn:hover,#screen-title .btn:focus-visible{border-color:#ffd7aa;box-shadow:0 0 15px #d9955655}
+.poster-haze30,.poster-glow30{position:absolute;inset:-12%;pointer-events:none;z-index:-1}
+.poster-haze30{background:radial-gradient(ellipse at 18% 80%,#b4b7b51c 0%,transparent 52%),radial-gradient(ellipse at 65% 62%,#8e8f8c14 0%,transparent 46%);animation:haze30 14s ease-in-out infinite alternate}
+.poster-glow30{background:radial-gradient(ellipse at 20% 38%,#f5ac5730,transparent 31%);animation:glow30 8s ease-in-out infinite alternate}
+@keyframes haze30{to{transform:translate(6%,-3%) scale(1.1);opacity:.65}}
+@keyframes glow30{0%,100%{opacity:.7}48%{opacity:.36}55%{opacity:.8}}
+.title-version30{position:absolute;bottom:2.5%;right:3%;font-size:9px;letter-spacing:.18em;color:#b5a795;text-shadow:0 1px 3px #000}
+@media(prefers-reduced-motion:reduce){.poster-haze30,.poster-glow30{animation:none}}
