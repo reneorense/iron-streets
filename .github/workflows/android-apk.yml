@@ -5,6 +5,9 @@ on:
     branches: [title-3.2]
     paths:
       - title-poster.webp
+      - scripts/**
+      - package.json
+      - .github/workflows/android-apk.yml
 permissions:
   contents: read
 concurrency:
@@ -45,6 +48,10 @@ jobs:
         run: |
           .motion-venv/bin/python scripts/apply-camera-31.py
           node scripts/test-camera-31.mjs
+      - name: Render and verify 30 fps living poster
+        run: |
+          .motion-venv/bin/python scripts/render-living-321.py
+          .motion-venv/bin/python scripts/check-living-321.py
       - name: Integrate and verify approved title artwork
         run: .motion-venv/bin/python scripts/apply-title-32.py
       - run: npm run check && npm run build
@@ -53,11 +60,11 @@ jobs:
         working-directory: android
       - run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-3.2-title-test.apk
-          (cd output && sha256sum Iron-Streets-3.2-title-test.apk > SHA256SUMS.txt)
+          cp android/app/build/outputs/apk/debug/app-debug.apk output/Iron-Streets-3.2.1-living-poster-test.apk
+          (cd output && sha256sum Iron-Streets-3.2.1-living-poster-test.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: Iron-Streets-3.2-title-test-${{ github.run_number }}
+          name: Iron-Streets-3.2.1-living-poster-test-${{ github.run_number }}
           path: output/
           if-no-files-found: error
           retention-days: 30

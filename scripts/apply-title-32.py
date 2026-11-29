@@ -20,7 +20,7 @@ assert s.count('</style>')==1 and s.count('</script>')==1
 s=s.replace('</style>',css+'\n</style>')
 assert s.count('// Button Bindings')==1
 s=s.replace('// Button Bindings',Path('scripts/title-32.js').read_text()+'\n// Button Bindings')
-s=s.replace('3.1 — Cinematic Camera','3.2 — Cinematic Title Screen',1)
+s=s.replace('3.1 — Cinematic Camera','3.2.1 — Living Poster',1)
 for id in ('screen-char','screen-levels','screen-howto','screen-scores','screen-settings'):
  a=s.index('id="'+id+'"');b=s.index('data-back="screen-title"',a);s=s[:b]+s[b:].replace('data-back="screen-title"','data-back="screen-options32"',1)
 needle="  settingsReturnScreen = 'screen-title';\n  syncSettingsUI();"
