@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const p={x:440,y:440,hp:100,state:'idle'};
+const game={player:p,enemies:[],waveActive:false,camZoom:1.1,camFocusX:480,camFocusY:421.2,camZoomHold:0};
+const ctx=vm.createContext({game,W:960,H:540,project3D:(x,y)=>({sx:x,sy:y})});
+vm.runInContext(readFileSync('scripts/camera-31.js','utf8'),ctx);
+const settle=(target)=>{for(let i=0;i<300;i++)vm.runInContext('camera31(1/60)',ctx);assert.ok(Math.abs(game.camZoom-target)<.002,[game.camZoom,target]);assert.equal(game.camZoomTarget,target);assert.ok(Number.isFinite(game.camFocusX)&&Number.isFinite(game.camFocusY));};
+settle(1.10);
+game.waveActive=true;game.enemies=[{x:570,y:440,hp:100,state:'walk'}];settle(1.43);
+game.enemies[0].isBoss=true;settle(1.53);
+p.state='supercombo';settle(1.56);
+p.state='idle';game.enemies=[];game.waveActive=false;settle(1.10);
+game.enemies=[{x:570,y:440,hp:100,state:'walk'}];game.story23={kind:'arrival'};settle(1.10);
+assert.equal(p.x,440);assert.equal(p.y,440);
+console.log('Camera QA passed: exploration, combat, boss, climax, cleared wave, story isolation and unchanged player coordinates.');
