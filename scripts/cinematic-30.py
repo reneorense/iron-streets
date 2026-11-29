@@ -16,15 +16,29 @@ rep('2.9 — Arcade Sound Revolution','3.0 — Cinematic Edition')
 pos=s.index('const AUDIO29=')+len('const AUDIO29=')
 bank,end=json.JSONDecoder().raw_decode(s[pos:])
 music_before=hashlib.sha256(json.dumps(bank['music'],sort_keys=True).encode()).hexdigest()
-def archive(url):
- req=urllib.request.Request(url,headers={'User-Agent':'IronStreetsBuild/3.0'})
- with urllib.request.urlopen(req,timeout=60) as r:
-  data=r.read(40*1024*1024+1)
- assert len(data)<=40*1024*1024,'Audio archive too large'
- z=zipfile.ZipFile(io.BytesIO(data))
- return {n:z.read(n) for n in z.namelist() if n.lower().endswith(('.ogg','.wav','.mp3','.flac','.aiff','.aif')) and z.getinfo(n).file_size<12*1024*1024 and '__MACOSX' not in n}
-impact=archive('https://kenney.nl/media/pages/assets/impact-sounds/87b4ddecda-1677589768/kenney_impact-sounds.zip')
-voice=archive('https://opengameart.org/sites/default/files/yelling%20sounds.zip')
+# Use pinned CC0 individual source files instead of a website ZIP download.
+from concurrent.futures import ThreadPoolExecutor
+import time
+manifest=json.loads(Path('scripts/foley-30-manifest.json').read_text())
+def fetch(entry):
+ name=entry['name'];size=entry['size'];expected=entry['sha']
+ for attempt in range(3):
+  try:
+   req=urllib.request.Request(entry['url'],headers={'User-Agent':'IronStreetsBuild/3.0','Accept':'application/octet-stream'})
+   with urllib.request.urlopen(req,timeout=30) as r:data=r.read(size+1)
+   digest=hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+   assert len(data)==size and digest==expected, f'Asset integrity mismatch: {name}'
+   assert data[:4] in (b'OggS',b'RIFF'), f'Unexpected audio format: {name}'
+   return name,data
+  except Exception as exc:
+   if attempt==2:raise RuntimeError(f'Failed verified audio download: {name}') from exc
+   time.sleep(attempt+1)
+def load_pack(key):
+ with ThreadPoolExecutor(max_workers=5) as pool:out=dict(pool.map(fetch,manifest[key]))
+ print(f'Verified {len(out)} pinned {key} files',flush=True)
+ return out
+impact=load_pack('impact')
+voice=load_pack('voice')
 def select(prefix):
  a=[impact[n] for n in sorted(impact) if Path(n).name.lower().startswith(prefix.lower())]
  assert len(a)>=4,(prefix,list(impact)[:8])
@@ -56,26 +70,17 @@ fx['metal_break']=[encode(mix(decode(b),decode(metal[(i+2)%len(metal)]),.10,.5))
 fx['footstep_heavy']=[encode(bass(decode(b),.55,48)) for b in concrete]
 fx['footstep_metal']=[encode(mix(decode(b),decode(metal[i%len(metal)]),.01,.16)) for i,b in enumerate(concrete)]
 # Use one recorded vocalist folder if identifiable, otherwise group by filename prefix.
-groups={}
-for n in sorted(voice):
- name=Path(n);key=str(name.parent)
- if key in ('.',''):key=re.sub(r'[\d _-]+.*$','',name.stem.lower()) or 'voice'
- groups.setdefault(key,[]).append(n)
-chosen=max(groups.values(),key=len)
-if len(chosen)<4:chosen=sorted(voice)
-clips=[]
-for n in chosen[:30]:
- try:
-  x=decode(voice[n]);nz=np.flatnonzero(np.abs(x)>max(.008,np.max(np.abs(x))*.055))
-  if len(nz):
-   x=x[max(0,nz[0]-320):min(len(x),nz[-1]+640)]
-   if .12<len(x)/32000<3.5:clips.append((n,x))
- except subprocess.CalledProcessError:pass
-assert len(clips)>=3,'Recorded voice pack has insufficient usable clips'
-clips.sort(key=lambda a:len(a[1]))
-fx['hero_effort']=[encode(x[:int(.52*32000)]) for _,x in clips[:min(5,len(clips))]]
-fx['hero_hurt']=[encode(x[:int(.65*32000)]) for _,x in clips[1:6]]
-fx['hero_super']=[encode(x[:int(1.8*32000)]) for _,x in clips[-min(3,len(clips)):]]
+def clean_voice(n):
+ x=decode(voice[n]);peak=np.max(np.abs(x));nz=np.flatnonzero(np.abs(x)>max(.008,peak*.045))
+ assert len(nz)>0, n
+ return x[max(0,nz[0]-320):min(len(x),nz[-1]+640)]
+grunts=[(n,clean_voice(n)) for n in sorted(voice) if 'grunt' in n]
+yells=[(n,clean_voice(n)) for n in sorted(voice) if 'yell' in n]
+assert len(grunts)==2 and len(yells)==2
+fx['hero_effort']=[encode(x[:int(.52*32000)]) for _,x in grunts]
+fx['hero_hurt']=[encode(x[:int(.65*32000)]) for _,x in grunts]
+fx['hero_super']=[encode(x[:int(1.8*32000)]) for _,x in yells]
+clips=grunts+yells
 assert hashlib.sha256(json.dumps(bank['music'],sort_keys=True).encode()).hexdigest()==music_before
 s=s[:pos]+json.dumps(bank,separators=(',',':'))+s[pos+end:]
 print('Foley categories:',len(fx),'samples:',sum(map(len,fx.values())),'music unchanged:',music_before,'voice clips:',[n for n,_ in clips],flush=True)

@@ -1,0 +1,210 @@
+{
+  "impact": [
+    {
+      "name": "footstep_concrete_000.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_concrete_000.ogg",
+      "sha": "163cc56468f1734fe694351e7ff984699afa8b86",
+      "size": 5808
+    },
+    {
+      "name": "footstep_concrete_001.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_concrete_001.ogg",
+      "sha": "4c62bac1fbdd2a18594139a34939eab2e1c82ba7",
+      "size": 6308
+    },
+    {
+      "name": "footstep_concrete_002.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_concrete_002.ogg",
+      "sha": "99aec9818d9da261ba1350a9b50144f7189a20e5",
+      "size": 6255
+    },
+    {
+      "name": "footstep_concrete_003.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_concrete_003.ogg",
+      "sha": "bfb613ab88407279aabcab0a963c7aaa755c508b",
+      "size": 5805
+    },
+    {
+      "name": "footstep_concrete_004.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_concrete_004.ogg",
+      "sha": "fe8d18d13d00a85ef7750caef662f83fa4a551e3",
+      "size": 5912
+    },
+    {
+      "name": "footstep_wood_000.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_wood_000.ogg",
+      "sha": "1a519c74dc71da391a93e033aa63eb641da80dd9",
+      "size": 5949
+    },
+    {
+      "name": "footstep_wood_001.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_wood_001.ogg",
+      "sha": "069a2b1a32a44d354e9df5bdd2053d2b3710db18",
+      "size": 5929
+    },
+    {
+      "name": "footstep_wood_002.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_wood_002.ogg",
+      "sha": "bd8d388a3b9697028f091cd1f464ed9079759280",
+      "size": 5895
+    },
+    {
+      "name": "footstep_wood_003.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_wood_003.ogg",
+      "sha": "7883eaac70699114396db6394acb8c965c36d746",
+      "size": 6207
+    },
+    {
+      "name": "footstep_wood_004.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/footstep_wood_004.ogg",
+      "sha": "79c32dbb7ce3b44c840e9cb28173a9931088a186",
+      "size": 5799
+    },
+    {
+      "name": "impactMetal_heavy_000.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactMetal_heavy_000.ogg",
+      "sha": "d4432f48b6ff5b4a501045ef0b8068963ef5530d",
+      "size": 6110
+    },
+    {
+      "name": "impactMetal_heavy_001.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactMetal_heavy_001.ogg",
+      "sha": "e510d3eb929c89f58946f9773ae9f0197cd1334f",
+      "size": 7279
+    },
+    {
+      "name": "impactMetal_heavy_002.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactMetal_heavy_002.ogg",
+      "sha": "c7571219ca1de805962b755672b39b80c6a08cc5",
+      "size": 5634
+    },
+    {
+      "name": "impactMetal_heavy_003.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactMetal_heavy_003.ogg",
+      "sha": "970c26411815308929901d60a2afc0d072e83450",
+      "size": 6209
+    },
+    {
+      "name": "impactMetal_heavy_004.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactMetal_heavy_004.ogg",
+      "sha": "2a9612f2a8ec48d642a22fe588399399cabe917c",
+      "size": 5788
+    },
+    {
+      "name": "impactPunch_heavy_000.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_heavy_000.ogg",
+      "sha": "55e70b52ca082c89326bac62a02505c0ba750260",
+      "size": 11617
+    },
+    {
+      "name": "impactPunch_heavy_001.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_heavy_001.ogg",
+      "sha": "6655951d3bb43d8b06bd23b8ae60580fd7584406",
+      "size": 10861
+    },
+    {
+      "name": "impactPunch_heavy_002.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_heavy_002.ogg",
+      "sha": "8573e89e477b9a2041a8a496ae28d138a064ba8e",
+      "size": 9025
+    },
+    {
+      "name": "impactPunch_heavy_003.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_heavy_003.ogg",
+      "sha": "78cc8ab1d3551b3f9c991b6758deb78eca94bc6f",
+      "size": 10029
+    },
+    {
+      "name": "impactPunch_heavy_004.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_heavy_004.ogg",
+      "sha": "e7ceea06ba3c4c53075944b769b87350d1256f7f",
+      "size": 10452
+    },
+    {
+      "name": "impactPunch_medium_000.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_medium_000.ogg",
+      "sha": "d8e0b890ae019533ec190dd2d1decce249ea556e",
+      "size": 8800
+    },
+    {
+      "name": "impactPunch_medium_001.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_medium_001.ogg",
+      "sha": "33080462eeb8bc99025e669abfef610a6e630815",
+      "size": 8701
+    },
+    {
+      "name": "impactPunch_medium_002.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_medium_002.ogg",
+      "sha": "9704fd215d8122bc36dc6cead55cfa620fae276e",
+      "size": 10399
+    },
+    {
+      "name": "impactPunch_medium_003.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_medium_003.ogg",
+      "sha": "32ac6c2cfff71da3a07f87a134c95d3dd353f413",
+      "size": 9509
+    },
+    {
+      "name": "impactPunch_medium_004.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactPunch_medium_004.ogg",
+      "sha": "1620aa96846b0e1984d9063969279637a469bacd",
+      "size": 10032
+    },
+    {
+      "name": "impactWood_heavy_000.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactWood_heavy_000.ogg",
+      "sha": "30fb995aab49d70e51b0c3a226fa45301ad4f760",
+      "size": 6233
+    },
+    {
+      "name": "impactWood_heavy_001.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactWood_heavy_001.ogg",
+      "sha": "1ec513e8064c2f6148078daad7a7b4da65a49538",
+      "size": 6239
+    },
+    {
+      "name": "impactWood_heavy_002.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactWood_heavy_002.ogg",
+      "sha": "17f4e310d406ebe5a732a2fad72e42465f64b1dc",
+      "size": 6146
+    },
+    {
+      "name": "impactWood_heavy_003.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactWood_heavy_003.ogg",
+      "sha": "fb6e75fad5fce4623e558a3677a94987d77c0cd4",
+      "size": 6181
+    },
+    {
+      "name": "impactWood_heavy_004.ogg",
+      "url": "https://raw.githubusercontent.com/receptron/mulmocast-media/f6c0179d049fdcebb3b682f7cf2fa15e5c624009/soundeffects/kenney/impact-sounds/impactWood_heavy_004.ogg",
+      "sha": "ebca8efc43574ffb287e59dc3cdb39589ab82382",
+      "size": 6253
+    }
+  ],
+  "voice": [
+    {
+      "name": "haeldb-3grunt1.wav",
+      "url": "https://raw.githubusercontent.com/transitive-bullshit/ai-safety-doom/de99fce98d664c218944ec030859251f26c6bccf/public/game/audio/sources/haeldb-3grunt1.wav",
+      "sha": "2b16ec7dd6c197df7be2da41e0121f5d93e10ae5",
+      "size": 177556
+    },
+    {
+      "name": "haeldb-3grunt3.wav",
+      "url": "https://raw.githubusercontent.com/transitive-bullshit/ai-safety-doom/de99fce98d664c218944ec030859251f26c6bccf/public/game/audio/sources/haeldb-3grunt3.wav",
+      "sha": "fb9c249bf95bd286b5cb3bae2b34396599de9916",
+      "size": 89356
+    },
+    {
+      "name": "haeldb-3yell1.wav",
+      "url": "https://raw.githubusercontent.com/transitive-bullshit/ai-safety-doom/de99fce98d664c218944ec030859251f26c6bccf/public/game/audio/sources/haeldb-3yell1.wav",
+      "sha": "5d15e5604fa669d80c4c0e3ab926714398ef4653",
+      "size": 442156
+    },
+    {
+      "name": "haeldb-3yell9.wav",
+      "url": "https://raw.githubusercontent.com/transitive-bullshit/ai-safety-doom/de99fce98d664c218944ec030859251f26c6bccf/public/game/audio/sources/haeldb-3yell9.wav",
+      "sha": "12f52ff02e6964c132665b9fd139bbc5043e85c5",
+      "size": 353956
+    }
+  ]
+}
