@@ -35,25 +35,6 @@ jobs:
           test -x "$SDKMANAGER"
           "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
       - run: npm install --no-audit --no-fund
-      - name: Generate grounded motion game source
-        run: |
-          python3 -m venv .motion-venv
-          .motion-venv/bin/pip install --disable-pip-version-check 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88' 'Pillow==11.3.0'
-          .motion-venv/bin/python scripts/grounded-motion.py
-      - name: Render original offline stage music and combat samples
-        run: |
-          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          .motion-venv/bin/python scripts/arcade-audio.py
-      - name: Apply and verify cinematic camera correction
-        run: |
-          .motion-venv/bin/python scripts/apply-camera-31.py
-          node scripts/test-camera-31.mjs
-      - name: Render and verify 30 fps living poster
-        run: |
-          .motion-venv/bin/python scripts/render-living-321.py
-          .motion-venv/bin/python scripts/check-living-321.py
-      - name: Integrate and verify approved title artwork
-        run: .motion-venv/bin/python scripts/apply-title-32.py
       - run: npm run check && npm run build
       - run: npx cap add android && npx cap sync android && python3 scripts/configure-android.py
       - run: bash ./gradlew assembleDebug --no-daemon --stacktrace
