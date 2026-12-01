@@ -15,3 +15,7 @@ Built for offline play, IRON STREETS celebrates the raw action, nostalgic charm,
 **One fighter. One city. One mission.**
 
 **The streets belong to the people. It's time to take them back.**
+
+## Play the Downtown prototype offline
+
+Download this repository using **Code → Download ZIP**, extract it, and open `downtown/index.html` in a browser. Keep the `downtown` folder together so the game can load its artwork and sound. The opening wave introduces the Kanto Collector. Choose Striker to try the revised opening attack.
