@@ -1,0 +1,36 @@
+name: Export Iron Streets Project ZIP
+on:
+  push:
+    branches:
+      - title-3.2
+    paths:
+      - .github/workflows/export-project-zip.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete project
+        uses: actions/checkout@v4
+        with:
+          ref: title-3.2
+      - name: Package project source and assets
+        run: |
+          zip -qr Iron-Streets-3.2.1-Project.zip . \
+            -x ".git/*" \
+            -x "node_modules/*" \
+            -x ".gradle/*" \
+            -x "android/.gradle/*" \
+            -x "android/app/build/*"
+          sha256sum Iron-Streets-3.2.1-Project.zip > SHA256SUMS.txt
+      - name: Upload project ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Iron-Streets-3.2.1-Complete-Project
+          path: |
+            Iron-Streets-3.2.1-Project.zip
+            SHA256SUMS.txt
+          retention-days: 30
