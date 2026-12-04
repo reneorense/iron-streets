@@ -1,0 +1,1 @@
+Object.assign(window.MANILA_ART ??= {},{"biker":{"atlas":"manila/art/period-biker.webp","height":116,"baseHeight":167,"frames":[[3,3,184,170,96,168],[196,3,187,152,97,151],[389,3,184,129,96,128]]},"biker-standard":{"atlas":"manila/art/period-biker-standard.webp","height":116,"baseHeight":167,"frames":[[3,3,196,170,101,168],[208,3,199,153,103,152],[413,3,192,128,99,128]]}});
