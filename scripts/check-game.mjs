@@ -1,12 +1,28 @@
-import {readFileSync} from 'node:fs';
-import {Script} from 'node:vm';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
+import { Script } from 'node:vm';
+import { extname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
-const html=readFileSync('index.html','utf8');
-assert.match(html,/<!DOCTYPE html>/i);
-assert.match(html,/<canvas\b/);
-const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-assert.ok(scripts.length);
-for(const [,attrs,source] of scripts){const external = attrs.match(/\bsrc="([^"]+)"/i);
-  if (external) assert.equal(external[1], 'audio-29.js');
-  new Script(external ? readFileSync(external[1], 'utf8') : source);}
-console.log('Game syntax validation passed.');
+const html = readFileSync('index.html', 'utf8');
+assert.match(html, /<!DOCTYPE html>/i);
+assert.match(html, /<canvas\b/);
+const js = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+assert.ok(js.length >= 20);
+const local = new Set();
+function checkAsset(input) {
+  assert.match(input, /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[\w./-]+$/);
+  assert(statSync(resolve(input)).isFile(), input);
+  local.add(input);
+}
+for (const [, attrs, source] of js) {
+  const external = attrs.match(/\bsrc="([^"]+)"/i);
+  if (external) checkAsset(external[1]);
+  new Script(external ? readFileSync(external[1], 'utf8') : source, { filename: external?.[1] ?? 'index.html' });
+}
+for (const entry of readdirSync('manila', {recursive: true})) {
+  if (extname(entry) === '.js') new Script(readFileSync('manila/' + entry, 'utf8'), { filename: 'manila/' + entry });
+}
+for (const [, entry] of html.matchAll(/["']((?:ambience|embedded338|foley|manila|music|sprites)\/[\w./-]+\.(?:png|webp|jpg|ogg|css|js))["']/g)) checkAsset(entry);
+for (const item of ['music/title.ogg', 'ambience/storm.ogg', 'ambience/market.ogg', 'ambience/office.ogg']) checkAsset(item);
+assert.match(html, /Tomas Morato Nightlife/);
+assert.match(html, /The Chairman’s Office/);
+console.log(`Game syntax and ${local.size} local runtime asset references passed.`);

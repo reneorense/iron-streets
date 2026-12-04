@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,re,xml.etree.ElementTree as ET
+import json,os,re,xml.etree.ElementTree as ET
 root=Path('android/app')
 manifest=root/'src/main/AndroidManifest.xml'
 ns='http://schemas.android.com/apk/res/android'
@@ -28,10 +28,12 @@ public class MainActivity extends BridgeActivity {
 ''')
 gradle=root/'build.gradle'
 s=gradle.read_text()
+name=json.loads(Path('package.json').read_text())['version']
+assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',name)
 code=int(os.environ.get('BUILD_VERSION_CODE','1'))
 assert 1<=code<=2100000000
 s,n=re.subn(r'(?m)^(\s*versionCode\s+)\d+\s*$',lambda m:m[1]+str(code),s,count=1)
 assert n==1
-s,n=re.subn(r'(?m)^(\s*versionName\s+)["\'][^"\']+["\']\s*$',lambda m:m[1]+'"3.2.1"',s,count=1)
+s,n=re.subn(r'(?m)^(\s*versionName\s+)["\'][^"\']+["\']\s*$',lambda m:m[1]+json.dumps(name),s,count=1)
 assert n==1
 gradle.write_text(s)
