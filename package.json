@@ -1,6 +1,6 @@
 {
   "name": "iron-streets",
-  "version": "3.2.1",
+  "version": "3.4.6",
   "private": true,
   "scripts": {
     "build": "node scripts/stage-web.mjs",

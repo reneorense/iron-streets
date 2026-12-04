@@ -6,3 +6,10 @@ android/
 *.jks
 *.keystore
 .env
+*.p12
+*.pfx
+*.pem
+.env.*
+
+# Creator-licensed developer inputs and locally generated clips
+/.local-audio/
