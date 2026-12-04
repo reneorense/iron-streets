@@ -15,22 +15,25 @@ jobs:
     steps:
       - name: Checkout complete project
         uses: actions/checkout@v4
-        with:
-          ref: title-3.2
+      - name: Read game version
+        id: version
+        run: echo "name=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')" >> "$GITHUB_OUTPUT"
       - name: Package project source and assets
         run: |
-          zip -qr Iron-Streets-3.2.1-Project.zip . \
+          zip -qr Iron-Streets-${{ steps.version.outputs.name }}-Project.zip . \
             -x ".git/*" \
+            -x "*.p12" "*.pfx" "*.pem" "*.jks" "*.keystore" ".env" ".env.*" \
+            -x ".local-audio/*" "www/*" \
             -x "node_modules/*" \
             -x ".gradle/*" \
             -x "android/.gradle/*" \
             -x "android/app/build/*"
-          sha256sum Iron-Streets-3.2.1-Project.zip > SHA256SUMS.txt
+          sha256sum Iron-Streets-${{ steps.version.outputs.name }}-Project.zip > SHA256SUMS.txt
       - name: Upload project ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: Iron-Streets-3.2.1-Complete-Project
+          name: Iron-Streets-${{ steps.version.outputs.name }}-Complete-Project
           path: |
-            Iron-Streets-3.2.1-Project.zip
+            Iron-Streets-${{ steps.version.outputs.name }}-Project.zip
             SHA256SUMS.txt
           retention-days: 30

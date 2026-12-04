@@ -1,0 +1,1 @@
+Object.assign(window.MANILA_ART??={},{"wrestler":{"atlas":"manila/art/wrestler.webp","height":138,"frames":[[3,3,104,176,49,175],[163,3,114,184,50,183],[323,3,101,149,41,148],[483,3,154,152,60,151]]},"wrestler-market":{"atlas":"manila/art/wrestler-market.webp","height":138,"frames":[[3,3,106,176,47,175],[163,3,119,184,51,183],[323,3,102,144,41,143],[483,3,154,155,60,154]]}});

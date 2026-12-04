@@ -1,0 +1,2 @@
+Object.assign(window.MANILA_ART??={}, {"crocodile":{"atlas":"manila/art/crocodile.webp","height":144,"baseHeight":218,"frames":[[4,4,125,226,63,222],[243,4,162,223,68,219],[482,4,157,193,79,189],[721,4,231,210,100,206],[4,244,163,225,98,221],[243,244,123,232,50,228],[482,244,168,230,74,226]],"seat":[721,244,212,225,104,222],"seatFacing":-1}});
+window.MANILA_CROCODILE_SCENE=Object.freeze({...window.MANILA_ART.crocodile,office:"manila/art/crocodile-office.webp"});
