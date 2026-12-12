@@ -10,7 +10,7 @@
  const loaded=i=>!!(i?.complete&&i.naturalWidth);
  const scroll=(g,factor)=>g.cameraX*factor;
  function drawButcher(ctx,g,w,h,factor){
-  const ok=ManilaScenery342.draw(ctx,pics.shop,3,g.cameraX,w,h,factor,{bg:'#7d8076',ground:'#928575',mirror:false});
+  const ok=Talipapa348.draw(ctx,pics.shop,g,w,h,factor);
   if(ok)window.ManilaStallLife346.draw(ctx,g,w,h,factor,3,pics.shop,pics.life,art());
   return ok;
  }
@@ -63,5 +63,5 @@
   }
   return n;
  }
- window.ManilaVenues339=Object.freeze({drawButcher,drawPalengke,marketLife,ready:()=>Object.values(pics).every(loaded),drawData:art});
+ window.ManilaVenues339=Object.freeze({drawButcher,drawPalengke,marketLife,bridge:(ctx,t,w,h)=>Talipapa348.story(ctx,pics.shop,t,w,h),ready:()=>Object.values(pics).every(loaded),drawData:art});
 })();

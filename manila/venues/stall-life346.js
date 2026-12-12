@@ -7,8 +7,8 @@
   // Coordinates on the unchanged source venue plates. Lower mask re-stamps
   // the actual foreground counter outline, so produce always stays in front.
   3:[
-   {x:684,foot:392,h:182,who:'woman',face:1,phase:0,style:'brick',mask:[[634,299],[669,297],[679,279],[696,271],[744,274],[751,292],[760,299]]},
-   {x:918,foot:388,h:182,who:'man',face:-1,phase:2,style:'green',mask:[[858,293],[870,273],[897,267],[912,272],[934,285],[949,262],[973,261],[990,267],[1001,288],[1008,300]]},
+   {x:684,foot:392,h:156,who:'woman',face:1,phase:0,style:'brick',mask:[[634,299],[669,297],[679,279],[696,271],[744,274],[751,292],[760,299]]},
+   {x:918,foot:388,h:156,who:'man',face:-1,phase:2,style:'green',mask:[[858,293],[870,273],[897,267],[912,272],[934,285],[949,262],[973,261],[990,267],[1001,288],[1008,300]]},
   ],
   5:[
    {x:158,foot:397,h:137,who:'man',face:1,phase:1,style:'green',mask:[[111,343],[124,337],[145,331],[154,333],[170,325],[190,326],[204,334],[222,337]]},
@@ -41,8 +41,8 @@
  function draw(c,g,w,h,factor,id,pic,life,db){
    if(!pic.complete||!pic.naturalWidth||!life.complete||!life.naturalWidth||!g.player||!['playing','paused'].includes(g.state))return 0;
    const slots=anchors[id];if(!slots||!db?.man?.frames||!db?.woman?.frames)return 0;
-   const venue=ManilaScenery342.venue(pic,id,h),sw=pic.naturalWidth,sh=pic.naturalHeight;
-   const unit=venue.width/sw,off=g.cameraX*factor,m=c.getTransform();
+   const venue=id===3?Talipapa348.venue(pic,h):ManilaScenery342.venue(pic,id,h),sw=pic.naturalWidth,sh=pic.naturalHeight;
+   const unit=venue.width/sw,off=g.cameraX*factor-(id===3?Talipapa348.offset:0),m=c.getTransform();
    const left=(-m.e)/Math.max(.01,m.a)-14,right=(c.canvas.width-m.e)/Math.max(.01,m.a)+14;
    const reduced=pref.matches;let n=0;
    for(let t=Math.floor((off+left)/venue.width);t<=Math.floor((off+right)/venue.width);t++){

@@ -27,12 +27,12 @@
     const st=p.state;
     const moving=st==='walk'||st==='stageexit';
     if(moving)return loc([1,2,3,4][cycle(p,4)]);
-    if(st==='run')return loc([5,6,7,6][cycle(p,4)]);
+    if(st==='run')return loc([5,5,6,7,7,6,6,6][cycle(p,8)]);
     if(st==='jump')return act(0);
     if(st==='jumpkick')return act(1);
     if(st==='hurt')return act(2);
     if(st==='knockdown'||st==='defeat')return act(3);
-    if(st==='getup')return p.weapon?act(5):act(4);
+    if(st==='getup')return p.weapon||p.stateTimer<.14?act(5):act(4);
     if(st==='land')return act(5);
     if(st==='victory')return fight(6);
     if(st==='parry')return p.stateTimer>.145?fight(0):fight(3);
@@ -49,9 +49,24 @@
       if(st.startsWith('weapon_'))return impact?fight(2):act(6);
       if(st==='special')return impact?fight(elapsed<s.ant+s.str*.52?6:5):fight(0);
       const kind=st==='groundsmash'?'low':st.startsWith('kick')?'sidekick':st==='punch2'?'cross':st==='punch4'?'upper':'jab';
+      // Hold the contact silhouette, then let the arm/leg travel back through guard.
+      const recovery=(elapsed-s.ant-s.str-s.imp)/Math.max(.001,s.dur-s.ant-s.str-s.imp);
+      if(!impact&&recovery>=0&&recovery<.60)return /kick/.test(kind)?fight(4):fight(0);
       return move(kind,impact?'hit':elapsed<s.ant?'wind':'reset');
     }
     return p.weapon?act(6):loc(0);
+  }
+  function footwork(p,opts){
+    const st=p.state,g=((p.gait28||0)%1+1)%1*2*Math.PI;
+    // Ground the pose at its boot. Pitch and weight continue inside held cels.
+    if(st==='walk'||st==='stageexit')return [Math.sin(g)*.020, Math.sin(g*2)*.65];
+    if(st==='run')return [.012+Math.sin(g)*.025,Math.sin(g*2)*1.1];
+    if(st.startsWith('weapon_')||/^punch|^kick/.test(st)||st==='groundsmash'||st==='special'){
+      const s=opts.attackSpec(st,p.style), t=s.dur-Math.max(0,p.stateTimer);
+      const w=IronMotion349.strike(t,s.ant,s.ant+s.str+s.imp,s.dur);
+      return [w*.025,w*(st.startsWith('kick')?2.7:2.0)];
+    }
+    return [0,0];
   }
   function ready(){
     return Object.values(images).every(i=>i.complete&&i.naturalWidth>0);
@@ -67,9 +82,10 @@
     const carried=p.weapon&&grip&&!['special','autocombo','supercombo','defeat','victory'].includes(p.state);
     let breathing=p.state==='idle'?.38*Math.sin((p.animTime||0)*3.4):0;
     ctx.save();
+    const profile=IronMotion349.ren(p,opts);
     ctx.imageSmoothingEnabled=true;
-    ctx.imageSmoothingQuality='high';
-    const grade=opts.film?'saturate(.88) contrast(.98) brightness(1.025)':'none';
+    ctx.imageSmoothingQuality=opts.performanceTier===2?'low':'medium';
+    const grade=opts.film&&(opts.performanceTier||0)<2?'saturate(.88) contrast(.98) brightness(1.025)':'none';
     ctx.filter=grade;
     const blit=(dx=0,dy=0)=>ctx.drawImage(img,...r,x+dx,y+dy,w,h);
     const attached=()=>{
@@ -85,9 +101,12 @@
       blit(0,breathing);
       ctx.restore();
     };
+    const [pitch,shift]=footwork(p,opts);
     if(opts.reflection&&p.z===0&&p.state!=='defeat'&&p.state!=='knockdown'){
-      ctx.save();ctx.globalAlpha*=.12;ctx.scale(1,-.31);blit(0,breathing);attached();ctx.restore();
+      ctx.save();ctx.globalAlpha*=.12;ctx.scale(1,-.31);ctx.translate(shift,0);ctx.rotate(pitch);IronMotion349.apply(ctx,profile);blit(0,breathing);attached();ctx.restore();
     }
+    ctx.translate(shift,0);ctx.rotate(pitch);
+    IronMotion349.apply(ctx,profile);
     if(opts.quality!=='low'&&p.state==='supercombo'&&p.superPhase==='combo'){
       ctx.save();ctx.globalAlpha*=.22;blit(-12,-2);ctx.restore();
     }
@@ -97,5 +116,5 @@
     ctx.restore();
     return true;
   }
-  window.Ren338={draw,select,ready,gripFor};
+  window.Ren338={draw,select,ready,gripFor,footwork};
 })();

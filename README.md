@@ -2,9 +2,9 @@
 
 A Manila-set arcade beat ’em up with a '90s feel. Fight as Ren through 16 stages, from the downtown streets to the Chairman's office, to take the city back.
 
-## 3.4.6 Morato Polish Test
+## 3.6.5 Orion Ricochet
 
-Stage 4 takes inspiration from the Tomas Morato–Timog nightlife strip. This build also brings clearer weapon and prop audio, layered venue ambience, more subtle camera motion, animated market vendors, dramatic boss defeats, a refreshed HUD and new vehicle pickups. The story-image sequence is not part of this build.
+Choose Ren Kickboxer or Orion. Orion is a quick, close-range fighter with bouncing planet tosses, a dropkick that rebounds on contact, and a multi-hit Solar Spin. This build also improves fight motion and Talipapa’s stage scale and transition, and adds a hidden encounter interaction in the final office.
 
 ## Build and test
 
