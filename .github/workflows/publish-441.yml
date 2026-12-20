@@ -1,0 +1,23 @@
+name: Publish Iron Streets 4.4.1 APK
+on:
+  push:
+    branches: [apk-4.4.1]
+    paths: ['dist441/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed APK and publish download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat dist441/part-{0,1,2,3} > IronStreets441.apk
+          echo '7e44f72b520afe60546928e6667ff424a2bb10ae744e7b370e489a0a8af6d4a0  IronStreets441.apk' | sha256sum -c -
+          gh release create v4.4.1 IronStreets441.apk --target "$GITHUB_SHA" --prerelease --title 'Iron Streets 4.4.1 — Neon Revival' --notes 'Android playtest update for 4.4.0. Random REN and Orion openings, Reset Game intro replay, animated menus and fighter previews. Download IronStreets441.apk under Assets. Source archives here reflect the packaging branch only.'
