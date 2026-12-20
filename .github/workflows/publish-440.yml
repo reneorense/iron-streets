@@ -1,0 +1,23 @@
+name: Publish Iron Streets 4.4.0 APK
+on:
+  push:
+    branches: [apk-4.4.0]
+    paths: ['dist440/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed APK and publish download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat dist440/part-{0,1,2,3} > IronStreets440.apk
+          echo 'e0c636e294d3850fd2e831fb32b4464dcdc0199fb1eee08613f3865cf9d3a415  IronStreets440.apk' | sha256sum -c -
+          gh release create v4.4.0 IronStreets440.apk --target "$GITHUB_SHA" --prerelease --title 'Iron Streets 4.4.0 — Neon Revival' --notes 'Android playtest. Installs separately from 4.3.2. Download IronStreets440.apk under Assets. The source archives here reflect the packaging branch only.'
