@@ -13,7 +13,7 @@
  const clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
  function begin(g,lvl,kind,arrival,w,road){
   const p=g.player,a=arrival?clamp(275,140,lvl.length-180):p.x;
-  const y=road(lvl,a).center,stopX=arrival?a+40:a+88;
+  const y=road(lvl,a).center,stopX=kind==="tricycle"?(arrival?w/2:a+88):arrival?a+40:a+88;
   const fromX=stopX-(arrival?470:405);
   const initialCam=arrival?0:g.cameraX;
   g.story23={kind:arrival?'ride-arrive346':'ride-depart346',ride346:true,arrival,vehicle:kind,t:0,x:a,y:p.y,
@@ -48,7 +48,7 @@
    }
   }else{
    const before=p.x;
-   const target=clamp(s.x-420,0,Math.max(0,lvl.length-w));
+   const target=s.vehicle==="tricycle"?s.stopX-w/2:clamp(s.x-420,0,Math.max(0,lvl.length-w));
    g.cameraX=s.initialCam+(target-s.initialCam)*ease(t/.73);
    const m=ease((t-.94)/.83);
    s.boardEase=m;
@@ -62,8 +62,8 @@
   }
   if(arr&&t>=1.12&&t<=1.75)p.strideDist+=70*dt;
   mark('brakeCue346',stopAt-.18,()=>audio.sfx('jeepney_brake',s.busX-g.cameraX));
-  mark('stepCue346',arr?1.12:1.70,()=>audio.sfx('jeepney_door',s.busX-g.cameraX));
-  if(s.vehicle==='bike')mark('moveCue346',rollAt,()=>audio.sfx('biker_rev',s.busX-g.cameraX));
+  if(s.vehicle!=='tricycle')mark('stepCue346',arr?1.12:1.70,()=>audio.sfx('jeepney_door',s.busX-g.cameraX));
+  if(s.vehicle==='bike'||s.vehicle==='tricycle')mark('moveCue346',rollAt,()=>audio.sfx('biker_rev',s.busX-g.cameraX));
   return t>=end;
  }
  function blob(ctx,x,y,w,h,a){

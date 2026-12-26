@@ -25,4 +25,9 @@ for (const [, entry] of html.matchAll(/["']((?:ambience|embedded338|foley|manila
 for (const item of ['music/title.ogg', 'ambience/storm.ogg', 'ambience/market.ogg', 'ambience/office.ogg']) checkAsset(item);
 assert.match(html, /Tomas Morato Nightlife/);
 assert.match(html, /The Chairman’s Office/);
+
+const version = JSON.parse(readFileSync("package.json", "utf8")).version;
+assert.ok(html.includes("v" + version + " NEON REVIVAL"), "Title and package version differ");
+for (const fighter of ['ren','orion']) for (const ext of ['.jpg','-intro.mp4','-loop.mp4']) checkAsset('cinema/'+fighter+ext);
+checkAsset('neon.css');
 console.log(`Game syntax and ${local.size} local runtime asset references passed.`);

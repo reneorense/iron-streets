@@ -27,7 +27,7 @@
     const st=p.state;
     const moving=st==='walk'||st==='stageexit';
     if(moving)return loc([1,2,3,4][cycle(p,4)]);
-    if(st==='run')return loc([5,5,6,7,7,6,6,6][cycle(p,8)]);
+    if(st==='run')return loc([5,5,6,6,7,7,6,6][cycle(p,8)]);
     if(st==='jump')return act(0);
     if(st==='jumpkick')return act(1);
     if(st==='hurt')return act(2);
@@ -59,8 +59,8 @@
   function footwork(p,opts){
     const st=p.state,g=((p.gait28||0)%1+1)%1*2*Math.PI;
     // Ground the pose at its boot. Pitch and weight continue inside held cels.
-    if(st==='walk'||st==='stageexit')return [Math.sin(g)*.020, Math.sin(g*2)*.65];
-    if(st==='run')return [.012+Math.sin(g)*.025,Math.sin(g*2)*1.1];
+    if(st==='walk'||st==='stageexit')return [Math.sin(g)*.020, 3.4-6.8*((g*2/Math.PI)%1)];
+    if(st==='run')return [.012+Math.sin(g)*.025,Math.sin(g*4)*3.6];
     if(st.startsWith('weapon_')||/^punch|^kick/.test(st)||st==='groundsmash'||st==='special'){
       const s=opts.attackSpec(st,p.style), t=s.dur-Math.max(0,p.stateTimer);
       const w=IronMotion349.strike(t,s.ant,s.ant+s.str+s.imp,s.dur);
@@ -73,6 +73,9 @@
   }
   function draw(ctx,p,opts){
     if(!ready())return false;
+    if(Restore431.draw(ctx,p,opts,images,M))return true;
+    if(Stride371.draw(ctx,p,images.stride,opts,false))return true;
+    if(Street370.action(ctx,p,opts,false))return true;
     const [sheet,frame]=select(p,opts),data=M[sheet][frame],img=images[sheet];
     if(!data)return false;
     const {r,root,boot,tilt=0}=data;
@@ -85,7 +88,7 @@
     const profile=IronMotion349.ren(p,opts);
     ctx.imageSmoothingEnabled=true;
     ctx.imageSmoothingQuality=opts.performanceTier===2?'low':'medium';
-    const grade=opts.film&&(opts.performanceTier||0)<2?'saturate(.88) contrast(.98) brightness(1.025)':'none';
+    const grade='none';
     ctx.filter=grade;
     const blit=(dx=0,dy=0)=>ctx.drawImage(img,...r,x+dx,y+dy,w,h);
     const attached=()=>{
@@ -93,7 +96,7 @@
       const [gx,gy,angle]=grip,atX=x+gx*sc,atY=y+breathing+gy*sc;
       ctx.save();
       ctx.filter='none';
-      opts.carry(p.weapon,{x:atX,y:atY,angle},1);
+      opts.carry(p.weapon,{x:atX,y:atY,angle:angle+(p.state==="walk"?.14*Math.sin(6.283*p.gait28):0)},1);
       // Paint the same knuckles back over the center of the handle with a
       // tight rounded mask, using identical grading to the surrounding wrap.
       ctx.filter=grade;
@@ -108,7 +111,7 @@
     ctx.translate(shift,0);ctx.rotate(pitch);
     IronMotion349.apply(ctx,profile);
     if(opts.quality!=='low'&&p.state==='supercombo'&&p.superPhase==='combo'){
-      ctx.save();ctx.globalAlpha*=.22;blit(-12,-2);ctx.restore();
+      ctx.save();ctx.globalAlpha*=.065;blit(-6,-1);ctx.restore();
     }
     blit(0,breathing);
     attached();

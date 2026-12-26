@@ -1,6 +1,6 @@
 import { mkdir, cp, rm, stat } from 'node:fs/promises';
 const output = 'www';
-const files = ['index.html', 'title-wide.webp', 'downtown-roster.js', 'ambience', 'embedded338', 'foley', 'manila', 'music', 'sprites'];
+const files = ['cinema', 'neon.js', 'neon.css', 'index.html', 'title-wide.webp', 'downtown-roster.js', 'ambience', 'embedded338', 'foley', 'manila', 'music', 'sprites'];
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 for (const entry of files) await cp(entry, output + '/' + entry, { recursive: true, verbatimSymlinks: true });

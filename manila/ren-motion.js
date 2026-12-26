@@ -40,5 +40,21 @@
     const d=target-current,step=accel*dt;
     return current+Math.max(-step,Math.min(step,d));
   }
-  root.IronRenMotion={enqueue,age,consume,axes,axis};
+  function stop(p){
+    p.held432=0;p.dash432=false;p.isRunning=false;p.lastX432=p.lastY432=0;
+  }
+  function pace(p,x,y,dt,kid){
+    const magnitude=Math.hypot(x,y);
+    if(magnitude<=.08){stop(p);return 0}
+    if(x*p.lastX432+y*p.lastY432<-.1)stop(p);
+    p.lastX432=x;p.lastY432=y;
+    if(magnitude<.55){p.held432=0;p.dash432=false}
+    else p.held432=Math.min(1.05,(p.held432||0)+dt);
+    const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+    const blend=ease((p.held432-.46)/.59)*ease((magnitude-.55)/.32);
+    p.isRunning=p.dash432||blend>.28;
+    const walk=kid?.30:.39;
+    return p.dash432?(kid?1.65:1.56):walk+((kid?.88:1.02)-walk)*blend;
+  }
+  root.IronRenMotion={pace,stop,enqueue,age,consume,axes,axis};
 })(globalThis);

@@ -74,7 +74,7 @@
     const dx=(m.f[6]||0)+(m.f[8]||0)*Math.max(0,(m.f[9]||0)-y),dy=m.f[7]||0;
     if(!window.ManilaProps?.known(e.weapon)&&!['bat','pipe','knife'].includes(e.weapon))return null;
     // The same sample and torso shifts are used for the sprite, grip and fingers.
-    const scale=m.scale, angle=e.weapon==='bottle'?a-.16:a;
+    const scale=m.scale, angle=(e.weapon==='bottle'?a-.16:a)+(m.gait!=null?.12*Math.sin(phase(e)*Math.PI*2):0);
     return {x:(x+dx)*scale,y:(y+dy)*scale,angle,sourceX:m.f[0]+m.f[4]+x+dx,sourceY:m.f[1]+m.f[5]+y+dy};
   }
   function prop(ctx,kind){
@@ -96,7 +96,8 @@
     const k=keyFor(e);
     if(baked.has(k))return true;
     if(!e.weapon||!hands[k])return false;
-    return !!gripFor(e,sample(e));
+    const pose=e.recoil410&&['hurt','getup'].includes(e.state)?{...e,state:'idle'}:e;
+    return !!gripFor(pose,sample(pose));
   }
   function draw(ctx,e,game){
     if(window.downtownRoster334?.isRealistic()===false)return prior.draw(ctx,e,game);
@@ -132,6 +133,6 @@
   }
   const ready=k=>{const d=all[k];return !!(d?.frames?.length&&image(d.atlas));};
   const use=e=>window.downtownRoster334?.isRealistic()!==false&&(ready(keyFor(e))||prior.use(e));
-  window.ManilaEnemyDynamics=Object.freeze({sample,keyFor,handles,gripFor,walks,readyGait:k=>!!image(walks[k]?.atlas)});
-  window.ManilaRosterArt=Object.freeze({...prior,ready,use,draw,keyFor,keys:Object.keys(window.MANILA_ART)});
+  window.ManilaEnemyDynamics=Object.freeze({sample,keyFor,handles,gripFor,prop,walks,readyGait:k=>!!image(walks[k]?.atlas)});
+  window.ManilaRosterArt=Object.freeze({...prior,ready,use,draw,keyFor,keys:Object.keys(all)});
 })();

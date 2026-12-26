@@ -13,3 +13,8 @@ android/
 
 # Creator-licensed developer inputs and locally generated clips
 /.local-audio/
+
+*.key
+*Recovery*
+__pycache__/
+!IronStreets440-public.pem

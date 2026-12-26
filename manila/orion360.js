@@ -36,6 +36,7 @@ function shots(g,p,dt,api){
    const v=Math.min(b.speed,dist/dt);
    b.vx=dx/dist*v;b.vy=dy/dist*v;
   }
+  (b.tail370??=[]).push([b.x,b.y,b.z]);if(b.tail370.length>8)b.tail370.shift();
   b.x+=b.vx*dt;b.y+=b.vy*dt;
   const distAlong=(x,y,tolerance)=>{
    const vx=b.x-x0,vy=b.y-y0,t=limit(((x-x0)*vx+(y-y0)*vy)/Math.max(.0001,vx*vx+vy*vy));
@@ -202,7 +203,7 @@ function tick(p,g,dt,api){
  if(s==='supercombo'){
    const t=p.superTime+=dt;
    p.invuln=.35;p.superPhase=t<.32?'charge':t<FINISH?'combo':t<3.63?'recover':'exit';
-   g.camZoomHold=.14;g.camOrbitTarget=0;g.camYawTarget=0;g.envDarkenTarget=t<3.25?.31:.1;
+   g.camZoomHold=.14;g.camOrbitTarget=t<3.25?.52:.08;g.camYawTarget=0;g.envDarkenTarget=t<3.25?.31:.1;
    const goal=d.target;
    if(goal?.hp>0&&g.enemies.includes(goal)&&t>.32&&t<2.91){
      const dx=goal.x-p.x;p.x+=Math.sign(dx)*Math.min(Math.max(0,Math.abs(dx)-66),205*dt);p.y+=limit(goal.y-p.y,-112*dt,112*dt);
@@ -210,7 +211,7 @@ function tick(p,g,dt,api){
    while(d.beat<BEATS.length&&t>=BEATS[d.beat]){
     const fin=++d.beat===BEATS.length,r=fin?190:127;
     p.superStep=d.beat;
-    if(fin||d.beat%3===1){api.wave(p.x,p.y,r,fin?'#ffd89c':'#75ddde');api.sfx(fin?'special':'kick');}
+    if(fin||d.beat%3===1){api.wave(p.x,p.y,r,fin?'#ffd89c':'#75ddde');api.sfx(fin?'special':'kick');if(fin)api.sfx('f410_nova');}
     const stop=g.hitStop||0;
     for(const e of g.enemies){const dx=e.x-p.x;
       if(e.state!=='dead'&&Math.abs(dx)<r&&Math.abs(e.y-p.y)<65)
@@ -291,8 +292,8 @@ function white365(){
  c.putImageData(im,0,0);WHITE365=can;return can;
 }
 const artReady=()=>CEL364.complete&&CEL364.naturalWidth>0;
-const GRIP364={guard:[.64,.41],runA:[.84,.37],runB:[.77,.29],runPass:[.85,.34],
- strideA:[.26,.62],pass:[.21,.61],strideB:[.68,.53],watch:[.78,.34]};
+const GRIP364={guard:[.59,.435],runA:[.26,.45],runB:[.19,.49],runPass:[.2,.46],
+ strideA:[.14,.60],pass:[.12,.60],strideB:[.66,.53],watch:[.78,.34]};
 function section(c,f,x,y,w,h){c.drawImage(white365(),f[0],f[1],f[2],f[3],x,y,w,h);}
 function fit364(c){const a=c?.[0]||1,b=c?.[1]||1;return [a,b];}
 function cel364(p){
@@ -303,8 +304,8 @@ function cel364(p){
  else if(s==='run'){key=['runA','runPass','runB','runPass'][Math.floor(phase*4)];up=-.75*Math.abs(Math.sin(phase*2*Math.PI));}
  else if(s==='idle'){
   if((d.idle||0)>5&&!p.weapon){
-   const a=(d.idle-5)%4.4;
-   key=a<.85||a>3.63?'watch':'guard';juggle=a>.76&&a<3.83;
+   const a=(d.idle-5)%5.2;
+   key=a<.92?'watch':'guard';juggle=a>=1.04&&a<4.92;
   }
   tilt=.006*Math.sin((p.animTime||0)*3.65);
  }else if(s==='orionToss'){
@@ -343,6 +344,55 @@ function cel364(p){
  if(p.weapon&&s!=='jump'&&s!=='jumpkick'&&s!=='run'&&s!=='walk'&&s!=='stageexit')key='guard';
  return {key,shift,up,tilt,swish,juggle,age:u};
 }
+// Three planets in a crossing cascade. One turn takes three beats,
+// including a short dip in the catching hand before the next throw.
+function juggle432(c,t){
+ const beat=.32,flight=.80,start=.22,turn=beat*3,n=9;
+ const img=white365();
+ c.save();c.scale(86/145,86/145);c.translate(-89*.48,-145);
+ const hand=(i,time)=>{
+  const a=(time-start-i*beat)/(2*beat);
+  const angle=-.10-.38*Math.cos(a*2*Math.PI);
+  const x=i?58:27,y=i?65:64,L=i?13:24;
+  return {angle,x,y,u:x+L*Math.cos(angle),v:y+L*Math.sin(angle)-6};
+ };
+ function forearm(i){
+  const {x,y,angle}=hand(i,t);
+  c.save();c.translate(x,y);c.rotate(angle);c.translate(-x,-y);
+  if(i){
+   c.drawImage(img,58,54,18,16,54,54,21,16);
+  }else{
+   c.beginPath();c.moveTo(20,60);c.lineTo(26,58);c.lineTo(39,60);c.lineTo(47,56);
+   c.lineTo(52,56);c.lineTo(55,59);c.lineTo(54,68);c.lineTo(51,69);c.lineTo(36,69);
+   c.lineTo(23,68);c.lineTo(19,65);c.closePath();c.clip();
+   c.drawImage(img,20,56,39,17,18,54,39,17);
+  }
+  c.restore();
+ }
+ forearm(1);
+ // Mask just the bent forearms. Keep the shirt, stance and face together.
+ c.save();c.beginPath();c.moveTo(0,0);c.lineTo(89,0);c.lineTo(89,50);
+ c.lineTo(58,50);c.lineTo(56,70);c.lineTo(89,71);c.lineTo(89,145);c.lineTo(0,145);c.closePath();c.clip();
+ c.drawImage(img,2,2,89,145,0,0,89,145);
+ c.save();c.beginPath();c.moveTo(33,58);c.quadraticCurveTo(50,52,55,55);c.lineTo(55,70);c.quadraticCurveTo(38,73,30,70);c.closePath();c.clip();
+ const knit=c.createLinearGradient(30,60,56,60);knit.addColorStop(0,"#969696");knit.addColorStop(.48,"#d4d5d8");knit.addColorStop(1,"#a1a3a7");c.fillStyle=knit;c.fillRect(27,54,29,18);c.restore();c.restore();
+ forearm(0);
+ for(let j=0;j<n;j++){
+  const age=t-start-j*beat,i=j%2;
+  if(age<-.14||age>turn)continue;
+  const h=hand(age<0?i:1-i,t);
+  const a=hand(i,start+j*beat),b=hand(1-i,start+j*beat+flight);
+  const z=limit(age/flight);
+  let X=age<0||age>flight?h.u:a.u+(b.u-a.u)*z+(i?33:21)*Math.sin(Math.PI*z);
+  const Y=age<0||age>flight?h.v:a.v+(b.v-a.v)*z-4*z*(1-z)*(50+i*6);
+  // Carry the rising planet outside the cheek before it clears eye level.
+  X+=(i?7:10)*smooth((49-Y)/18);
+  if(age<0&&j>=3)continue;
+  const fade=smooth((age+.14)/.14)*(j>=n-3?1-smooth((age-flight)/.16):1);
+  orb(c,X,Y,5.7+.35*(j%3),j%3,fade);
+ }
+ c.restore();
+}
 function body364(c,g,opts){
  const f=CEL[g.key],h=f[5],w=h*f[2]/f[3],x=-w*f[4],y=-h;
  c.save();c.translate(g.shift,g.up);c.rotate(g.tilt);
@@ -350,17 +400,13 @@ function body364(c,g,opts){
   c.save();c.globalAlpha=g.swish*.29;c.strokeStyle='#dcdeb9';c.lineWidth=1.35;c.beginPath();
   c.ellipse(14,-35,27+g.swish*10,9,-.18,-.7,1.35);c.stroke();c.restore();
  }
+ if(g.juggle)juggle432(c,(opts.idle-5)%5.2-1.04);
+ else section(c,f,x,y,w,h);
  if(opts.w&&opts.carry){
   const [ax,ay]=GRIP364[g.key]||GRIP364.guard;
-  opts.carry(opts.w,{x:x+w*ax,y:y+h*ay,angle:-.58+g.swish*.8},.76);
- }
- section(c,f,x,y,w,h);
- if(g.juggle){
-  const t=opts.idle||0;
-  for(let i=0;i<3;i++){
-   const a=(t*1.42+i/3)%1;
-   orb(c,16+Math.cos(a*Math.PI*2)*12,-44-43*Math.sin(Math.PI*a),3.6+i*.51,i);
-  }
+  const dx=x+w*ax,dy=y+h*ay,angle=g.key.startsWith('run')?1.98:['strideA','pass','strideB'].includes(g.key)?.88:-.58;
+  opts.carry(opts.w,{x:dx,y:dy,angle},.76);
+  c.save();c.beginPath();c.arc(dx,dy,3,0,Math.PI*2);c.clip();section(c,f,x,y,w,h);c.restore();
  }
  c.restore();
 }
@@ -368,7 +414,12 @@ function draw(c,p,pr,opts={}){
  if(!artReady())return;
  const g=cel364(p),[cx,cy]=fit364(opts.aspect);
  c.save();c.translate(pr.sx,pr.sy);c.scale(p.facing*pr.scale*cx,pr.scale*cy);
- body364(c,g,{w:p.weapon,carry:opts.carry,idle:p.orion360?.idle,effects:true});
+ if(['walk','stageexit','run'].includes(p.state)){
+ const angle=(p.gait28||0)*Math.PI*2;
+ g.shift+=2.4-4.8*((angle*2/Math.PI)%1);g.tilt+=.021*Math.sin(angle);
+ if(p.state==='run')g.up=-2.6*Math.abs(Math.sin(angle*2));
+}
+if(!Stride371.draw(c,p,white365(),opts,true)&&!Street370.action(c,p,opts,true))body364(c,g,{w:p.weapon,carry:opts.carry,idle:p.orion360?.idle,effects:true});
  c.restore();
 }
 function hud(c,x,y,w,h,aspect){
@@ -399,16 +450,16 @@ function refreshCard(grid){
  if(artReady())return;
  CEL364.addEventListener('load',()=>{const i=grid.querySelector('[aria-label="Orion"] img');if(i)i.src=card();},{once:true});
 }
-function effects(c,g,p,project,reduce){
+function effects(c,g,p,project,reduce,back=false){
  if(!is(p))return;
- for(const b of g.orionShots||[]){
+ if(!back)for(const b of g.orionShots||[]){
   const a=project(b.x,b.y,b.z),s=a.scale,r=6.7*s;
   c.save();c.globalAlpha=.33;
   const fade=Math.min(1,b.age*16);
-  for(let i=1;i<=3;i++)oval(c,a.sx-i*b.vx*.009*s,a.sy-i*(b.vy||0)*.006*s,r*(1-i*.2),r*.42,PALETTES[b.c][1]);
+  if(reduce)for(let i=1;i<=3;i++)oval(c,a.sx-i*b.vx*.009*s,a.sy-i*(b.vy||0)*.006*s,r*(1-i*.2),r*.42,PALETTES[b.c][1]);
   c.restore();orb(c,a.sx,a.sy,r,b.c,fade+.15>1?1:fade+.15);
  }
- if(p.state!=='supercombo')return;
+ if(!back||p.state!=='supercombo')return;
  const t=p.superTime||0,q=project(p.x,p.y,61),s=q.scale,a=smooth((t-.10)/.45)*(1-smooth((t-3.22)/.55));
  if(a<.006)return;
  // Entire miniature solar system: small warm sun and eight distinct animated orbital tracks.
@@ -419,7 +470,9 @@ function effects(c,g,p,project,reduce){
   c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.lineWidth=1.0;c.strokeStyle=i%2?'#97c8d654':'#e9bf9861';c.stroke();
   orb(c,Math.cos(theta)*rx,Math.sin(theta)*ry,(3.7+(i%5)*.53)*s,i);
  }
- oval(c,0,0,8.5*s,8.5*s,'#fdc984','#fff1b5');
+ const sun=c.createRadialGradient(0,0,0,0,0,23*s);
+ sun.addColorStop(0,'#fffbd6');sun.addColorStop(.25,'#ffce7f');sun.addColorStop(1,'#ffb65300');
+ oval(c,0,0,23*s,23*s,sun);
  if(!reduce){
   for(let i=0;i<13;i++){
    const phase=i*2.399+t*1.95, r=(35+((t*65+i*23)%98))*s;
