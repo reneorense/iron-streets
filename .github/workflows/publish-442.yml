@@ -1,0 +1,23 @@
+name: Publish signed Iron Streets 4.4.2
+on:
+  push:
+    branches: [apk-4.4.2]
+    paths: ['dist442/**', '.github/workflows/publish-442.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify original signed package and publish Android playtest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat dist442/part0{0,1,2,3} > IronStreets442.apk
+          echo 'c0e4511aa4fd887c4923639192167f734b07c48117e8a288543602d229a5aadc  IronStreets442.apk' | sha256sum -c -
+          gh release create v4.4.2 IronStreets442.apk --target b19f5f7da12c8214766e7ff8db3e5351c7f5e8ef --prerelease --title 'Iron Streets 4.4.2 — Neon Revival' --notes 'Android playtest update for 4.4.0 and 4.4.1. Download IronStreets442.apk under Assets. This update stabilizes punch reach during strikes and improves directional recoil for standing thugs. The signed APK includes the original in-game audio. Public source archives use the fallback audio mix.'
